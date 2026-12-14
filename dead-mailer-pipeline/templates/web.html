@@ -1,0 +1,214 @@
+<title>The Dead Mailer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Special+Elite&display=swap">
+<style>
+/* Layout: a dead-letter office. One bold moment (a 3D pile of unread envelopes), then a single quiet reading column of "letters", each franked with a postmark naming its desk. Airmail stripes frame the masthead and the end. */
+:root{
+  --ground:#E6EAE3;      /* graveyard fog */
+  --sheet:#FCFCF8;       /* notebook paper */
+  --ink:#1A1D29;         /* ballpoint black: 16.3:1 on paper */
+  --muted:#474D59;       /* pencil: 8.3:1 */
+  --rule:#C5D3E8;        /* notebook rule blue */
+  --red:#B8232F;         /* gamchha red: 6.2:1 */
+  --blue:#1F43A3;        /* ballpoint blue links: 8.5:1 */
+  --stamp:#B8232F;
+  --hi:#FFE766;          /* highlighter: ink on it 13.5:1 */
+  --margin:#E7A3A8;
+  --display:"Anton","Arial Narrow",Impact,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --type:"Special Elite","Courier New",Courier,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#12141A; --sheet:#1B1E26; --ink:#ECEEF2; --muted:#A9B0BD; --rule:#2C3342;
+  --red:#FF8A93; --blue:#8FB0FF; --stamp:#FF8A93; --hi:#4A4220; --margin:#5A2E33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#12141A; --sheet:#1B1E26; --ink:#ECEEF2; --muted:#A9B0BD; --rule:#2C3342;
+  --red:#FF8A93; --blue:#8FB0FF; --stamp:#FF8A93; --hi:#4A4220; --margin:#5A2E33; color-scheme:dark}
+
+body{background:var(--ground);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+p{margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:680px;margin:0 auto}
+
+/* Airmail stripe */
+.airmail{height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 18px,var(--sheet) 18px 30px,var(--blue) 30px 48px,var(--sheet) 48px 60px)}
+
+/* Khodu */
+.mast{display:block;width:100%;max-width:1200px;height:auto;margin:0 auto}
+.panel{display:block;width:calc(100% + 2*clamp(20px,5vw,52px));max-width:none;height:auto;margin:calc(-1*clamp(28px,5vw,48px)) calc(-1*clamp(20px,5vw,52px)) 22px;border-bottom:2px solid var(--ink)}
+.contents{font-family:var(--type);font-size:15px;line-height:1.6}
+.contents b{color:var(--red);font-weight:400}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--ground)}
+#pile{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-inner{position:relative;z-index:1;padding-block:clamp(40px,8vw,88px) clamp(150px,26vw,260px);display:flex;flex-direction:column;gap:18px;pointer-events:none}
+.issue{font-family:var(--type);font-size:15px;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(68px,17vw,168px);line-height:.86;letter-spacing:-.01em;margin:0;text-transform:uppercase;color:var(--ink)}
+h1 .dead{display:block;color:var(--red)}
+.tagline{font-family:var(--serif);font-style:italic;font-size:clamp(20px,3.4vw,28px);line-height:1.25;max-width:24ch}
+.sub{font-size:17px;color:var(--muted);max-width:40ch}
+
+/* Letters */
+main{padding-block:28px 64px}
+.letter{position:relative;background:linear-gradient(90deg,transparent 0 clamp(10px,2.4vw,30px),var(--margin) 0 calc(clamp(10px,2.4vw,30px) + 2px),transparent 0),var(--sheet);margin:0 auto 28px;max-width:720px;padding:clamp(28px,5vw,48px) clamp(20px,5vw,52px) clamp(28px,5vw,44px);border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule),0 18px 40px -28px rgba(22,33,58,.45)}
+.letter h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,6.2vw,52px);line-height:1;margin:0 0 18px;padding-right:96px;text-wrap:balance;text-transform:uppercase;letter-spacing:.005em}
+.letter > p + p,.letter > p + ul,.letter > ul + p,.letter > p + ol,.letter > ol + p,.letter > .quiet + p{margin-top:16px}
+.letter ul,.letter ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
+.letter li::marker{color:var(--red)}
+.take{margin-top:20px;padding:16px 18px;background:var(--hi);border-radius:3px 14px 4px 12px;transform:rotate(-.4deg)}
+.take b{font-family:var(--type);font-weight:400}
+.quiet{color:var(--muted);font-size:16px}
+
+/* Postmark: names the desk each letter came from */
+.postmark{position:absolute;top:18px;right:18px;width:92px;height:92px;border-radius:50%;border:2px solid var(--stamp);color:var(--stamp);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--type);font-size:12px;line-height:1.15;padding:10px;transform:rotate(-12deg);opacity:.85;will-change:transform}
+.postmark::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed var(--stamp)}
+.postmark span{position:relative}
+
+/* Number of the week as a postage stamp */
+.stampwrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.bigstamp{flex:none;width:170px;height:200px;background:var(--red);color:var(--sheet);display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px;
+  -webkit-mask:radial-gradient(circle 6px at 6px 6px,#0000 98%,#000) -6px -6px/14px 14px;mask:radial-gradient(circle 6px at 6px 6px,#0000 98%,#000) -6px -6px/14px 14px;transform:rotate(3deg);will-change:transform}
+.bigstamp b{font-family:var(--display);font-weight:400;font-size:62px;line-height:.9}
+.bigstamp small{font-family:var(--type);font-size:13px;line-height:1.2}
+.stampwrap .txt{flex:1;min-width:240px}
+
+/* Dead Funny: a postcard */
+.postcard{background:var(--sheet);max-width:720px;margin:0 auto 28px;border:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;box-shadow:0 18px 40px -28px rgba(22,33,58,.45)}
+.postcard .left{padding:clamp(24px,4vw,40px);border-right:1px dashed var(--rule);display:flex;flex-direction:column;gap:14px}
+.postcard .right{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px;background:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px)}
+.postcard h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,60px);line-height:.95;margin:0;text-transform:uppercase;color:var(--red)}
+.postcard .blank{font-family:var(--type);color:var(--muted);font-size:16px;line-height:34px}
+.postcard ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:12px;font-size:17px}
+@media (max-width:640px){.postcard{grid-template-columns:1fr}.postcard .left{border-right:0;border-bottom:1px dashed var(--rule)}.letter h2{padding-right:0;margin-top:86px}.postmark{top:16px;right:auto;left:16px}}
+
+/* End */
+.sign{max-width:720px;margin:44px auto 0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.sign .name{font-family:var(--display);font-size:44px;line-height:1;text-transform:uppercase}
+footer{padding-block:28px 40px}
+footer p{font-family:var(--type);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.postmark,.bigstamp{will-change:auto}}
+</style>
+
+<header class="hero" style="background:var(--ground)">
+  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The Dead Mailer</h1>
+  <img class="mast" src="img/khodu-masthead.png" alt="The Dead Mailer. Khodu Chand, a stick man in a red gamchha, digs a mailbox out of a grave marked R.I.P. Inbox. He says: Holes dig me. It's mutual." width="1200" height="520">
+  <div class="wrap"><div class="col" style="display:flex;flex-direction:column;gap:10px;padding:18px 0 28px">
+    <p class="issue">{{ISSUE_LINE}}</p>
+    <p class="contents">{{CONTENTS}}</p>
+  </div></div>
+</header>
+<div class="airmail" role="presentation"></div>
+
+<main class="wrap">
+{{CONTENT}}
+</main>
+<div class="airmail" role="presentation"></div>
+<footer class="wrap"><div class="col"><p>The Dead Mailer. Mailbox: the Internet’s graveyard. Dug up weekly by Khodu Chand.</p><p>No monsteras were harmed in the making of this issue. One was promoted.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  /* ---------- The pile: one InstancedMesh of envelopes falling into a heap ---------- */
+  function pile(){
+    const canvas = document.getElementById('pile');
+    if(!window.THREE || !canvas) return;
+    let renderer;
+    try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }catch(e){ return; }
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.25));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(3,8,5); scene.add(sun);
+
+    const N = window.innerWidth < 640 ? 140 : 260;
+    const geo = new THREE.BoxGeometry(1.3, 0.035, 0.85);
+    const mat = new THREE.MeshStandardMaterial({roughness:0.85, metalness:0});
+    const mesh = new THREE.InstancedMesh(geo, mat, N);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(mesh);
+
+    function palette(){
+      return [css('--sheet'), css('--sheet'), css('--sheet'), css('--red'), css('--blue'), css('--rule')].map(c=>new THREE.Color(c||'#ffffff'));
+    }
+    let cols = palette();
+    const pick = [];
+    for(let i=0;i<N;i++){ pick.push(Math.random()); }
+    function paint(){ cols = palette(); for(let i=0;i<N;i++){ const r=pick[i]; mesh.setColorAt(i, r<.62?cols[0]:r<.78?cols[5]:r<.9?cols[3]:cols[4]); } mesh.instanceColor.needsUpdate = true; }
+    paint();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+    new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+    // Heap: each envelope gets a landing spot in a mound centred to the right on wide screens
+    const items = [];
+    const cellH = {};
+    for(let i=0;i<N;i++){
+      const a = Math.random()*Math.PI*2, r = Math.pow(Math.random(),0.7)*3.2;
+      const x = Math.cos(a)*r*1.35, z = Math.sin(a)*r*0.8;
+      const key = Math.round(x*1.6)+':'+Math.round(z*1.6);
+      const h = (cellH[key]||0); cellH[key] = h + 1;
+      const yLand = h*0.05 + (3.2-r)*0.16;
+      items.push({x, z, yLand, y: 6 + Math.random()*14, v:0, delay: reduce?0:Math.random()*2.6,
+        ry: Math.random()*Math.PI, rx:(Math.random()-.5)*0.22, rz:(Math.random()-.5)*0.22, spin:(Math.random()-.5)*4, landed: reduce});
+      if(reduce) items[i].y = yLand;
+    }
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(1,1,1);
+
+    function size(){
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if(!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w/h;
+      const wide = w > 820;
+      camera.position.set(wide? -3.2: 0, wide? 7.5: 9, wide? 10: 12);
+      camera.lookAt(wide? -3.2: 0, wide? 3.3: 4.6, 0);
+      camera.updateProjectionMatrix();
+      mesh.position.set(wide? 2.6: 0, 0, 0);
+    }
+    size(); window.addEventListener('resize', size);
+
+    let t0 = performance.now(), last = t0, settled = false, visible = true;
+    new IntersectionObserver(es=>{ visible = es[0].isIntersecting; }).observe(canvas);
+    function frame(now){
+      const dt = Math.min(0.05,(now-last)/1000); last = now;
+      const el = (now - t0)/1000;
+      let moving = 0;
+      for(let i=0;i<N;i++){
+        const it = items[i];
+        if(!it.landed && el > it.delay){
+          it.v += 14*dt; it.y -= it.v*dt; it.ry += it.spin*dt; moving++;
+          if(it.y <= it.yLand){ it.y = it.yLand; it.landed = true; }
+        } else if(!it.landed){ moving++; }
+        e.set(it.landed? it.rx: it.rx*4, it.ry, it.landed? it.rz: it.rz*4);
+        q.setFromEuler(e); p.set(it.x, it.y, it.z);
+        m.compose(p,q,s); mesh.setMatrixAt(i,m);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      // a slow drift once settled, so the pile reads as a place, not a screensaver
+      mesh.rotation.y = reduce? 0.35 : 0.35 + Math.sin(el*0.12)*0.08;
+      if(visible) renderer.render(scene, camera);
+      if(!moving && reduce){ settled = true; return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  pile();
+
+  /* ---------- Franking: postmarks thump down as each letter arrives ---------- */
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.batch('.postmark', {
+      start:'top 85%', once:true,
+      onEnter: els => gsap.fromTo(els, {scale:1.6, rotation:-30}, {scale:1, rotation:-12, duration:.45, ease:'back.out(3)', stagger:.08})
+    });
+    gsap.fromTo('.bigstamp', {rotation:-8, scale:1.15}, {rotation:3, scale:1, duration:.6, ease:'back.out(2.5)',
+      scrollTrigger:{trigger:'.bigstamp', start:'top 85%', once:true}});
+  }
+})();
+</script>
